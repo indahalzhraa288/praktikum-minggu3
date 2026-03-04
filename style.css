@@ -1,0 +1,934 @@
+/* ── RESET & BASE ───────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+  background-color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+/* ── NAVBAR ─────────────────────────────────── */
+.navbar {
+  background-color: #1a1a2e;
+  padding: 0 32px;
+  height: 64px;
+}
+.navbar {
+  background-color: #1a1a2e;
+  padding: 0 32px;
+  height: 64px;
+
+  /* Tambahkan ini: */
+  display: flex;
+  align-items: center; /* vertikal center semua item */
+  justify-content: space-between; /* logo kiri, menu tengah, tombol kanan */
+}
+/* Logo */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.logo-icon {
+  color: #6c63ff;
+  font-size: 1.5rem;
+}
+
+/* Menu Links */
+.navbar__links {
+  display: flex; /* list item jadi horizontal */
+  gap: 32px;
+  list-style: none;
+}
+
+.navbar__links a {
+  color: #cccccc;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.navbar__links a:hover {
+  color: #ffffff;
+}
+
+/* Tombol CTA */
+.btn-primary {
+  background-color: #6c63ff;
+  color: #ffffff;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #574fd6;
+}
+/* ── HERO ───────────────────────────────────── */
+.hero {
+  min-height: calc(100vh - 64px); /* full tinggi layar dikurangi navbar */
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.hero__content {
+  max-width: 640px;
+  text-align: center;
+}
+
+.hero__badge {
+  display: inline-block;
+  background-color: rgba(108, 99, 255, 0.2);
+  color: #a29bfe;
+  border: 1px solid #6c63ff;
+  padding: 4px 16px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+}
+
+.hero__title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: #6c63ff;
+}
+
+.hero__desc {
+  color: #b0b0cc;
+  font-size: 1.1rem;
+  margin-bottom: 36px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-outline {
+  border: 2px solid #6c63ff;
+  color: #6c63ff;
+  padding: 8px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: #6c63ff;
+  color: #ffffff;
+}
+/* ── CONTAINER (utility class) ──────────────── */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── SKILLS SECTION ─────────────────────────── */
+.skills {
+  padding: 96px 0;
+  background-color: #f8f9fa;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #666666;
+  margin-bottom: 56px;
+}
+
+/* ── CSS GRID: 3 kolom ──────────────────────── */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── SKILL CARD ─────────────────────────────── */
+.skill-card {
+  background-color: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 32px 24px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.skill-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.skill-card p {
+  color: #666666;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+/* ════════════════════════════════════════════
+   RESPONSIVE DESIGN — Mobile First Override
+   Breakpoints: 768px (tablet), 1024px (desktop)
+═══════════════════════════════════════════════ */
+
+/* ── TABLET & ke bawah (max 1023px) ────────── */
+@media (max-width: 1023px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr); /* 3 kolom -> 2 kolom */
+  }
+
+  .hero__title {
+    font-size: 2.4rem;
+  }
+}
+
+/* ── MOBILE (max 767px) ─────────────────────── */
+@media (max-width: 767px) {
+  /* Navbar: sembunyikan menu, tampilkan hamburger (sederhana) */
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .navbar__links {
+    display: none; /* sembunyikan menu di mobile */
+  }
+
+  /* Hero: font lebih kecil */
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__desc {
+    font-size: 1rem;
+  }
+
+  /* Skills: 1 kolom di mobile */
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Container: padding lebih kecil */
+  .container {
+    padding: 0 20px;
+  }
+
+  /* Skills section: padding lebih kecil */
+  .skills {
+    padding: 64px 0;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+}
+/* ── FOOTER ─────────────────────────────────── */
+.footer {
+  background-color: #1a1a2e;
+  padding: 32px 0;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer__brand {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.footer__copy {
+  color: #888888;
+  font-size: 0.85rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer__links a {
+  color: #888888;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.footer__links a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ===== EDUCATION SECTION ===== */
+.education {
+  padding: 80px 20px;
+  background: #f3f3f3;
+  text-align: center;
+}
+
+.education__container {
+  max-width: 800px;
+  margin: auto;
+}
+
+/* Judul hitam + garis ungu */
+.education__title {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #111; /* hitam */
+  font-weight: 600;
+  position: relative;
+}
+
+.education__title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #7c3aed; /* ungu khas kamu */
+  margin: 10px auto 0;
+  border-radius: 10px;
+}
+
+.education__item {
+  margin-bottom: 25px;
+}
+
+.education__item h3 {
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.education__item span {
+  font-size: 14px;
+  color: #777;
+}
+
+.education__item p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.education {
+  padding: 80px 20px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.education__container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.education__item {
+  margin-bottom: 25px;
+}
+
+.education__item h3 {
+  margin-bottom: 5px;
+}
+
+.education__item p {
+  color: #666;
+}
+
+/* ===== PORTFOLIO SECTION ===== */
+body {
+  background-color: #1a1a2e; /* gelap ke biru */
+  color: #eaeaea;
+  font-family: Arial, sans-serif;
+}
+
+.portfolio .container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #1f4068; /* biru gelap */
+}
+
+.section-subtitle {
+  margin-bottom: 40px;
+  font-size: 16px;
+  color: #cfcfcf;
+}
+
+/* ===== GRID PORTFOLIO ===== */
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: 1fr; /* satu item berdiri sendiri */
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* ===== ITEM PORTFOLIO ===== */
+.portfolio__item.project {
+  background-color: #162447; /* biru gelap */
+  padding: 20px;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.portfolio__item.project:hover {
+  transform: translateY(-5px);
+}
+
+.portfolio__item img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.portfolio__desc h3 {
+  font-size: 16px;
+  color: #eaeaea;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact .container {
+  max-width: 700px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+  color: #eaeaea;
+}
+
+.contact .section-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #1f4068; /* biru gelap */
+}
+
+.contact .section-subtitle {
+  margin-bottom: 40px;
+  font-size: 16px;
+  color: #cfcfcf;
+}
+
+/* FORM */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact__form .form-group input,
+.contact__form .form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background-color: #162447; /* biru gelap item */
+  color: #eaeaea;
+  font-size: 14px;
+}
+
+.contact__form .form-group input::placeholder,
+.contact__form .form-group textarea::placeholder {
+  color: #cfcfcf;
+}
+
+/* BUTTON */
+.contact__form .btn-primary {
+  padding: 12px 20px;
+  background-color: #1f4068; /* biru */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact__form .btn-primary:hover {
+  background-color: #162447; /* lebih gelap saat hover */
+}
+
+/* ===== EDUCATION SECTION ===== */
+.education {
+  padding: 60px 20px;
+  background-color: #1a1a2e; /* gelap ke biru */
+  text-align: center;
+  color: #eaeaea;
+  font-family: Arial, sans-serif;
+}
+
+.education__container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.education__title {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #1f4068; /* biru gelap */
+}
+
+.education__item {
+  background-color: #162447; /* biru gelap item */
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  text-align: left;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.education__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.education__item h3 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  color: #eaeaea;
+}
+
+.education__item span {
+  font-size: 14px;
+  color: #cfcfcf;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+  padding: 60px 20px;
+  background-color: #1a1a2e; /* gelap ke biru */
+  color: #eaeaea;
+  font-family: Arial, sans-serif;
+  text-align: center; /* center seluruh konten */
+}
+
+.about__container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.about__image {
+  margin-bottom: 20px;
+}
+
+.about__image img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%; /* gambar bulat */
+  border: 3px solid #1f4068; /* border biru gelap */
+  display: block;
+  margin-left: auto;
+  margin-right: auto; /* ini bikin gambar benar-benar di tengah */
+}
+
+.about__title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #1f4068; /* biru gelap */
+}
+
+.about__desc {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.about__container p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #eaeaea;
+}
+
+/* ===== SKILLS SECTION ===== */
+.skills {
+  padding: 60px 20px;
+  background-color: #1a1a2e; /* gelap ke biru */
+  color: #eaeaea;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.skills .section-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #1f4068; /* biru gelap */
+}
+
+.skills .section-subtitle {
+  font-size: 16px;
+  margin-bottom: 40px;
+  color: #cfcfcf;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background-color: #162447; /* biru gelap item */
+  padding: 20px;
+  border-radius: 10px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.skill-card__icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #1f4068; /* biru ikon */
+}
+
+.skill-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #eaeaea;
+}
+
+.skill-card p {
+  font-size: 14px;
+  color: #cfcfcf;
+  line-height: 1.5;
+}
+
+/* ===== SECTION TITLES ===== */
+.section-title,
+.about__title,
+.education__title,
+.skills .section-title,
+.portfolio .section-title,
+.contact .section-title {
+  color: #ffffff; /* putih */
+}
+
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #1a1a2e; /* gelap ke biru */
+  color: #eaeaea;
+  scroll-behavior: smooth;
+}
+
+/* ===== ANIMASI GOYANG ===== */
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ===== SECTION TITLES PUTIH ===== */
+.section-title,
+.about__title,
+.education__title,
+.skills .section-title,
+.portfolio .section-title,
+.contact .section-title {
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.section-title:hover,
+.about__title:hover,
+.education__title:hover,
+.skills .section-title:hover,
+.portfolio .section-title:hover,
+.contact .section-title:hover {
+  animation: shake 0.5s;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.about__image img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #1f4068;
+  display: block;
+  margin: 0 auto;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about__image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  animation: shake 0.5s;
+}
+
+/* ===== EDUCATION ===== */
+.education__item {
+  background-color: #162447;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  text-align: left;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.education__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  animation: shake 0.5s;
+}
+
+/* ===== SKILLS ===== */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background-color: #162447;
+  padding: 20px;
+  border-radius: 10px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  animation: shake 0.5s;
+}
+
+.skill-card__icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #1f4068;
+  transition: transform 0.3s ease;
+}
+
+.skill-card__icon:hover {
+  transform: scale(1.2);
+  animation: shake 0.5s;
+}
+
+/* ===== PORTFOLIO ===== */
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.portfolio__item {
+  background-color: #162447;
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.portfolio__item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.portfolio__item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  animation: shake 0.5s;
+}
+
+.portfolio__item img:hover {
+  transform: scale(1.05);
+  animation: shake 0.5s;
+}
+
+/* ===== CONTACT ===== */
+.contact__form {
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  box-shadow: 0 0 8px #1f4068;
+  transform: scale(1.02);
+  animation: shake 0.5s;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  background-color: #1f4068;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #162447;
+  transform: scale(1.05);
+  animation: shake 0.5s;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background-color: #162447;
+  padding: 20px;
+  text-align: center;
+  color: #cfcfcf;
+}
+
+.footer:hover {
+  animation: shake 0.5s;
+}
+
+/* ===== TYPING EFFECT ===== */
+.typing-title {
+  display: inline-block;
+  color: #ffffff; /* judul putih */
+  font-size: 32px;
+  font-weight: bold;
+  overflow: hidden; /* sembunyikan kelebihan */
+  white-space: nowrap; /* satu baris */
+  border-right: 3px solid #1f4068; /* cursor blink */
+  animation:
+    typing 2s steps(20) 1 forwards,
+    blink 0.7s step-end infinite;
+}
+
+/* animasi ketik huruf per huruf */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* animasi kursor berkedip */
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+  100% {
+    border-color: #1f4068;
+  }
+}
